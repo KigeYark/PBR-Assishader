@@ -1,0 +1,283 @@
+# 预览
+option.SHOW_SPECULAR = 调试贴图
+option.SHOW_SPECULAR.comment = §a法线\
+	§r  显示表面朝向. \
+	§a高光\
+	§r  显示高光贴图 RGB，隐藏预警
+value.SHOW_SPECULAR.0 = 法线
+value.SHOW_SPECULAR.1 = 高光
+option.RENDER_MODE = 渲染预览
+value.RENDER_MODE.0 = 从不
+value.RENDER_MODE.1 = 潜行时
+value.RENDER_MODE.2 = 未潜行时
+value.RENDER_MODE.3 = 始终
+option.USE_TBN = 视图空间法线
+option.USE_TBN.comment = 显示视图空间，并按视角中实际法线朝向预警. 关闭时切线空间，并按绘制时法线朝向预警
+
+# 法线预警
+screen.OUTLINE = 法线预警
+screen.OUTLINE.comment = 在法线视图中标出异常区域. §e黄色§r表示偏差较小，§c红色§r表示偏差较大
+option.WARNING_LENGTH = 预警阈值
+option.WARNING_LENGTH.comment = 阈值越低，越容易触发预警. \
+	§a视图空间\
+	§r  法线背离屏幕程度超过阈值. \
+	§a切线空间\
+	§r  法线 XY 长度超过阈值
+option.SEE_THROUGH = 穿墙显示
+option.SEE_THROUGH.comment = 即使有方块遮挡，也显示后方的预警
+option.GLOWING_BLUR_RADIUS = 外部描边宽度
+option.GLOWING_BLUR_RADIUS.comment = 调整预警描边向外扩散的距离
+value.GLOWING_BLUR_RADIUS.0 = 无描边
+option.FADE_SPEED = 内部闪烁速度
+option.FADE_SPEED.comment = 数值越大，闪烁越快. 设置为§a禁用闪烁§r时只保留常亮描边
+value.FADE_SPEED.0 = 禁用闪烁
+
+# 图集
+screen.ATLAS = 纹理图集
+screen.ATLAS.comment = 在屏幕左侧浏览方块贴图. 图集跟随颜色、法线或高光视图切换
+option.F1_SHOW_ATLAS = 隐藏界面时显示图集 §9[*]§r 
+option.F1_SHOW_ATLAS.comment = §9[*]§r §b纹理遮蔽§r设为§a仅渲染遮蔽§r时不显示图集
+option.ATLAS_SCALE = 放大倍率
+option.ATLAS_SCALE.comment = 设置每个图集纹素占用的屏幕像素数
+suffix.ATLAS_SCALE = x
+option.ATLAS_X_LIMIT = 覆盖宽度
+option.ATLAS_X_LIMIT.comment = 限制图集占屏幕宽度的比例. 图集从屏幕左侧开始显示
+suffix.ATLAS_X_LIMIT = %
+option.ATLAS_BLUR_RADIUS = 背景模糊强度 §e[-]§r 
+option.ATLAS_BLUR_RADIUS.comment = 模糊图集上的透明区域的画面. §e[-] 小幅性能影响§r
+suffix.ATLAS_BLUR_RADIUS = x
+option.RELATIVE_ATLAS_POSITION = 浏览方式
+option.RELATIVE_ATLAS_POSITION.comment = §a手动\
+	§r　　  仅使用偏移滑块. \
+	§a跟随位置\
+	§r  跟随区块内的 X、Z 坐标. \
+	§a跟随视角\
+	§r  跟随镜头水平角和俯仰角
+value.RELATIVE_ATLAS_POSITION.0 = 手动
+value.RELATIVE_ATLAS_POSITION.1 = 跟随位置
+value.RELATIVE_ATLAS_POSITION.2 = 跟随视角
+option.ATLAS_POSX = 水平偏移
+option.ATLAS_POSX.comment = 从图集左侧移到右侧. 跟随模式下叠加水平偏移，越界后循环
+option.ATLAS_POSY = 垂直偏移
+option.ATLAS_POSY.comment = 从图集顶部移到底部. 跟随模式下叠加垂直偏移，越界后循环
+option.ATLAS_WARNING = 图集危险法线高亮
+option.ATLAS_WARNING.comment = 高亮超过阈值的法线……只不过是图集版. 阈值受§b法线预警§r > §b预警阈值§r影响. 闪烁速率受§b法线预警§r > §b内部闪烁速度§r影响
+option.ATLAS_POSITION_MOV_GUIDE = 移动罗盘 §9[*]§r 
+option.ATLAS_POSITION_MOV_GUIDE.comment = 在图集上显示一个罗盘，指示目前在纹理图集上的前进方向. §9[*]§r 仅在§b浏览方式§r设为§a跟随位置§r时生效
+
+# 光照
+screen.LIGHTING = 光照和天空
+screen.LIGHTING.comment = 调整渲染亮度和表面湿润程度
+option.LOCAL_SKYLIGHT = 天空光照遮蔽
+option.LOCAL_SKYLIGHT.comment = 用原版天空亮度估计天空可见度. 减弱室内的环境光和天空倒影
+option.BLOCK_LIGHT_STRENGTH = 方块光照强度
+option.BLOCK_LIGHT_STRENGTH.comment = 以原版方块亮度估算暖色光照. 15 级最亮，按距离平方反比衰减
+value.BLOCK_LIGHT_STRENGTH.0.0 = 禁用
+option.RENDER_LIGHTING = 启用光照 §9[*]§r 
+option.RENDER_LIGHTING.comment = 在颜色预览中计算光照、反射和自发光. 关闭后只保留纹理颜色与顶点着色. §9[*]§r 仅在渲染预览模式下生效
+option.AMBIENT_LIGHT_STRENGTH = 环境光亮度
+option.AMBIENT_LIGHT_STRENGTH.comment = 调整天空色环境光的强度. 背光面的变化最明显
+option.SUNLIGHT_STRENGTH = 太阳亮度
+option.SUNLIGHT_STRENGTH.comment = 同步调整太阳、天空和月光亮度. 也影响环境光和反射
+option.FIX_BACKFACING_NORMALS = 背向法线修正
+option.FIX_BACKFACING_NORMALS.comment = 表面法线背向视角时，平滑过渡到顶点法线
+option.sunPathRotation = 太阳倾角
+option.sunPathRotation.comment = 太阳行进轨迹相对于世界的角度. 为负时偏南
+value.sunPathRotation.0 = 无倾角
+value.sunPathRotation.15 = 偏北 15°
+value.sunPathRotation.30 = 偏北 30°
+value.sunPathRotation.45 = 偏北 45°
+value.sunPathRotation.60 = 偏北 60°
+value.sunPathRotation.-15 = 偏南 15°
+value.sunPathRotation.-30 = 偏南 30°
+value.sunPathRotation.-45 = 偏南 45°
+value.sunPathRotation.-60 = 偏南 60°
+option.SHADOW_CENTRAL_WEIGHT = 场景中央权重
+option.SHADOW_CENTRAL_WEIGHT.comment = 根据摄像机所在的方块动态调整场景在阴影贴图上的分配占比. 越靠近摄像机的区域能产生越精细的阴影
+value.SHADOW_CENTRAL_WEIGHT.0 = 禁用
+value.SHADOW_CENTRAL_WEIGHT.30 = 30%
+value.SHADOW_CENTRAL_WEIGHT.70 = 70%
+value.SHADOW_CENTRAL_WEIGHT.80 = 80%
+value.SHADOW_CENTRAL_WEIGHT.90 = 90%
+value.SHADOW_CENTRAL_WEIGHT.95 = 95%
+
+# 纹理遮蔽
+screen.TXAO = 纹理遮蔽设置 §9[*]§r 
+screen.TXAO.comment = 让凸起的纹素在凹槽中投下阴影. 贴图 AO 保存于法线贴图蓝色通道中. §9[*]§r 需要§b启用光照§r
+option.TXAO = 纹理遮蔽
+option.TXAO.comment = 选择纹理遮蔽影响的光照范围. §a仅渲染遮蔽§r模式覆盖显示遮蔽结果，若当前算法为§a几何粗糙度§r，仅输出高光
+value.TXAO.0 = 无
+value.TXAO.1 = 环境光
+value.TXAO.2 = 环境光和方块光
+value.TXAO.3 = 全部
+value.TXAO.4 = 仅渲染遮蔽
+option.ENTITY_HBTXAO = 实体遮蔽 §c[-]§r 
+option.ENTITY_HBTXAO.comment = §c[-] 大幅性能影响§r. 让实体也参与实时环境光遮蔽计算. §a关闭§r时仅使用贴图自带的遮蔽
+
+option.TXAO_MODE = 遮蔽算法
+option.TXAO_MODE.comment = §a静态§r　　　　直接读取贴图 AO 作为纹理 AO. §a几何粗糙度§r　将贴图 AO 作为几何粗糙度参与 PBR，仅影响反射且效果非常细微. \
+	§a随机采样\
+	§r　　在屏幕像素上随机取样 §e[-] 小幅性能影响§r. \
+	§a图集快速解析\
+	§r　　标记可见纹理并在图集上积分，每个纹素至多计算 8x8 遮蔽. \
+	§r　　　　　　§e[-] 极小幅性能影响§r §d[?] 显存影响视纹理尺寸而定§r. \
+	§a逐像素解析\
+	§r　在屏幕像素上直接积分 §4[!] 移动时可能产生严重性能问题§r. \
+	§9[*]§r 使用高度图实时生成的环境光遮蔽
+value.TXAO_MODE.0 = 静态
+value.TXAO_MODE.1 = 随机采样 §9[*]§r §e[-]§r
+value.TXAO_MODE.2 = 图集快速解析 §9[*]§r §6[-]§r
+value.TXAO_MODE.3 = 逐像素解析 §9[*]§r §4[!]§r
+value.TXAO_MODE.4 = 几何粗糙度
+option.TXAO_STRENGTH = 贴图 AO 强度
+option.TXAO_STRENGTH.comment = 控制贴图 AO 的遮蔽强度. §a几何粗糙度§r模式下用于调节高光遮蔽强度
+option.HBTXAO_SMOOTHNESS_INFLUENCE = 光滑表面衰减
+option.HBTXAO_SMOOTHNESS_INFLUENCE.comment = 数值越大，光滑表面的高度遮蔽越淡. 不影响贴图自带的遮蔽
+
+screen.TXAO_MODE = 实时 AO 设置 §9[*]§r 
+screen.TXAO_MODE.comment = 调整由高度图生成的环境光遮蔽质量. §9[*]§r 这些选项仅在实时生成 AO 模式下生效
+option.HBTXAO_SCALE_DEPTH = 深度随分辨率缩放
+option.HBTXAO_SCALE_DEPTH.comment = 让最大深度随纹理分辨率缩放. 更大的分辨率会让最大高度差更小
+option.HBTXAO_DEPTH = 最大深度
+option.HBTXAO_DEPTH.comment = 用纹素数表示高度图的最大高低差. 深度越大，凹槽中的阴影越重
+suffix.HBTXAO_DEPTH = x
+option.HBTXAO_STEP = 最大步进次数 §6[-]§r 
+option.HBTXAO_STEP.comment = 限制每条射线跨越纹素边界的次数. 步数越多，能探测到的遮挡越远. §6[-] 中幅性能影响§r
+option.HBTXAO_SAMPLE = 采样数量 §d[?]§r
+option.HBTXAO_SAMPLE.comment = §a随机采样§r　每像素的采样总数. §a图集快速解析§r和§a逐像素解析§r　每象限的初始方向数. §d[?] 性能影响视算法而定§r
+
+option.HBTXAO_NORMAL_SLOPE = 法线推算坡度
+option.HBTXAO_NORMAL_SLOPE.comment = 按法线方向倾斜每个纹素的表面. 纹素中心的高度保持不变. 关闭后纹素内部保持水平
+option.HBTXAO_SLOPE_CLAMP = 限制高度范围
+option.HBTXAO_SLOPE_CLAMP.comment = 把超出高度图范围的部分截平. 避免陡坡产生过深的阴影
+option.HBTXAO_SLOPE_STRENGTH_LOW = 最低处坡度
+option.HBTXAO_SLOPE_STRENGTH_LOW.comment = 调整高度图最低处的法线坡度强度. 设为 §a0%§r 让凹槽底部保持水平
+option.HBTXAO_SLOPE_STRENGTH_HIGH = 最高处坡度
+option.HBTXAO_SLOPE_STRENGTH_HIGH.comment = 调整高度图最高处的法线坡度强度. 设为 §a0%§r 让凸起顶部保持水平
+option.HBTXAO_SLOPE_STRENGTH_CURVE = 坡度曲线
+option.HBTXAO_SLOPE_STRENGTH_CURVE.comment = §a等于 1\
+	§r  坡度强度线性过渡. \
+	§a小于 1\
+	§r  增强中间高度的坡度. \
+	§a大于 1\
+	§r  减弱中间高度的坡度
+
+# 滑块按比例显示，保留原始宏值
+value.ATLAS_POSX.0 = 0%
+value.ATLAS_POSX.0.1 = 10%
+value.ATLAS_POSX.0.2 = 20%
+value.ATLAS_POSX.0.3 = 30%
+value.ATLAS_POSX.0.4 = 40%
+value.ATLAS_POSX.0.5 = 50%
+value.ATLAS_POSX.0.6 = 60%
+value.ATLAS_POSX.0.7 = 70%
+value.ATLAS_POSX.0.8 = 80%
+value.ATLAS_POSX.0.9 = 90%
+value.ATLAS_POSX.1 = 100%
+value.ATLAS_POSY.0 = 0%
+value.ATLAS_POSY.0.1 = 10%
+value.ATLAS_POSY.0.2 = 20%
+value.ATLAS_POSY.0.3 = 30%
+value.ATLAS_POSY.0.4 = 40%
+value.ATLAS_POSY.0.5 = 50%
+value.ATLAS_POSY.0.6 = 60%
+value.ATLAS_POSY.0.7 = 70%
+value.ATLAS_POSY.0.8 = 80%
+value.ATLAS_POSY.0.9 = 90%
+value.ATLAS_POSY.1 = 100%
+value.TXAO_STRENGTH.0.0 = 0%
+value.TXAO_STRENGTH.0.2 = 20%
+value.TXAO_STRENGTH.0.4 = 40%
+value.TXAO_STRENGTH.0.6 = 60%
+value.TXAO_STRENGTH.0.8 = 80%
+value.TXAO_STRENGTH.1.0 = 100%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.0.0 = 0%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.0.2 = 20%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.0.4 = 40%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.0.6 = 60%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.0.8 = 80%
+value.HBTXAO_SMOOTHNESS_INFLUENCE.1.0 = 100%
+value.HBTXAO_SLOPE_STRENGTH_LOW.0.0 = 0%
+value.HBTXAO_SLOPE_STRENGTH_LOW.0.25 = 25%
+value.HBTXAO_SLOPE_STRENGTH_LOW.0.5 = 50%
+value.HBTXAO_SLOPE_STRENGTH_LOW.0.75 = 75%
+value.HBTXAO_SLOPE_STRENGTH_LOW.1.0 = 100%
+value.HBTXAO_SLOPE_STRENGTH_HIGH.0.0 = 0%
+value.HBTXAO_SLOPE_STRENGTH_HIGH.0.25 = 25%
+value.HBTXAO_SLOPE_STRENGTH_HIGH.0.5 = 50%
+value.HBTXAO_SLOPE_STRENGTH_HIGH.0.75 = 75%
+value.HBTXAO_SLOPE_STRENGTH_HIGH.1.0 = 100%
+
+option.SSR = 屏幕空间反射 §9[*]§r 
+option.SSR.comment = 反射屏幕内可见的物体. §9[*]§r 需要§b启用光照§r.  §d[?] 性能影响视§b反射步进次数§r§d而定§r. §c[-] 复杂半透明场景中可能产生大幅性能问题§r
+value.SSR.0 = 禁用
+value.SSR.1 = 仅不透明 §d[?]§r
+value.SSR.2 = 全部 §c[-]§r
+option.SKY_HORIZON_FADE = 消隐地平线
+option.SKY_HORIZON_FADE.comment = 压暗天空盒上地平线以下的天空
+option.REFLECTION_HORIZON_FADE = 消隐地平线光照
+option.REFLECTION_HORIZON_FADE.comment = 压暗光照中地平线以下的天空
+option.SSR_STEPS = 反射步进次数 §6[-]§r 
+option.SSR_STEPS.comment = 限制每条反射射线的采样步数. 步数越多越容易捕捉细小物体. §6[-] 中幅性能影响§r
+option.SSR_STRENGTH = 反射强度
+option.SSR_STRENGTH.comment = 调整反射亮度，不影响直射高光
+option.SSR_ROUGHNESS = 粗糙反射扩散
+option.SSR_ROUGHNESS.comment = 根据粗糙度分散反射方向
+value.SSR_ROUGHNESS.0.0 = 始终镜面反射
+
+screen.LAB = LabPBR 可选特性
+screen.LAB.comment = 选择要读取的材质通道
+screen.SHADOWS = 阴影
+screen.SHADOWS.comment = 设置日月投影和纹理遮蔽. §d[?] 性能影响视设置而定§r
+screen.REFLECTIONS = 屏幕空间反射
+option.CAST_SHADOWS = 阴影 §d[?]§r
+option.CAST_SHADOWS.comment = 由太阳和月亮投射柔和阴影. 半透明层会叠加遮光
+option.shadowMapResolution = 阴影分辨率 §6[-]§r 
+option.shadowMapResolution.comment = 提高分辨率可保留更多阴影细节. §6[-] 中幅性能与显存影响§r
+suffix.shadowMapResolution = x
+option.shadowDistance = 阴影绘制距离
+option.LAB_POROSITY = 孔隙率
+option.LAB_POROSITY.comment = 读取高光贴图蓝色通道 0–64. 多孔的表面吸水后反射减少，颜色变暗
+option.LAB_EMISSION = 自发光
+option.LAB_EMISSION.comment = 读取高光贴图 Alpha 通道. 0 和 255 不发光，254 最亮
+option.WET_MODE = 湿润表面
+option.WET_MODE.comment = §a禁用\
+	§r　　  不显示水膜. \
+	§a根据天气\
+	§r  水膜随降雨强度变化. \
+	§a始终启用\
+	§r  始终显示水膜
+option.DEBUG_TRANSLUCENT = 显示半透明材质数据
+option.DEBUG_TRANSLUCENT.comment = 在法线和高光视图中显示半透明地形的原始数据. 关闭可查看半透明后方的几何
+option.SSR_TEMPORAL = 时域累积
+option.SSR_TEMPORAL.comment = 跟随相机重投影历史反射. 减少粗糙表面的噪点. 深度不匹配时丢弃历史
+value.WET_MODE.0 = 禁用
+value.WET_MODE.1 = 根据天气
+value.WET_MODE.2 = 始终启用
+
+option.SSR_BOUNCES = 多次反射
+option.SSR_BOUNCES.comment = §a仅步进预算§r　仅利用剩余步进次数继续追踪. §a禁用§r　　　　仅单次反射. §a指定额外次数§r　　按粗糙度和反弹次数补充步进次数. 半透明层始终只反射一次
+value.SSR_BOUNCES.-1 = 仅步进预算
+value.SSR_BOUNCES.0 = 禁用
+value.SSR_BOUNCES.1 = 额外至多 1 次
+value.SSR_BOUNCES.2 = 额外至多 2 次
+value.SSR_BOUNCES.3 = 额外至多 3 次
+value.SSR_BOUNCES.4 = 额外至多 4 次
+value.SSR_BOUNCES.5 = 额外至多 5 次
+value.SSR_BOUNCES.6 = 额外至多 6 次
+
+option.LAB_SSS = 次表面散射 §9[*]§r 
+option.LAB_SSS.comment = 读取高光贴图蓝色通道 65–255，让光线可以穿过透光物体. §a仅出射面§r　只考虑当前出射点的材质. §a双向§r　　　同时考虑光源的入射材质和出射材质. §9[*]§r 完整效果需要启用实时阴影，§a关闭§r时按固定厚度计算
+value.LAB_SSS.0 = 禁用
+value.LAB_SSS.1 = 仅出射面
+value.LAB_SSS.2 = 双向
+
+option.SSS_STRENGTH = 次表面散射强度
+
+option.LABPBR_F0 = LabPBR 金属预设
+option.LABPBR_F0.comment = 仅影响高光贴图绿色通道为 230–237 的金属. §a禁用§r　仅使用颜色贴图作为 F0. §a覆盖§r　仅使用硬编码金属预设作为 F0. §a混合§r　使用硬编码金属预设作为 F0，另用颜色贴图指定 F82
+value.LABPBR_F0.0 = 禁用
+value.LABPBR_F0.1 = 覆盖
+value.LABPBR_F0.2 = 混合
+
+option.RENDER_PARTICLES = 渲染粒子
