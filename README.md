@@ -1,3 +1,5 @@
+[ENGLISH](README.EN.md)
+
 ## 介素嘛？
 
 “显影”（PBR Assishader），是一个专门供 PBR 纹理包创作者使用的光影包，包含全量的 LabPBR 特性支持。
@@ -47,7 +49,7 @@
 
 直接拖入 Iris 光影包列表。
 
-> [!Tip] 注意
+> [!TIP]
 > 本光影包未在 OptiFine 上进行测试。哦刚才哈基龙告诉我，大概是因为用了 Iris 的 `Custom Images` 所以 OptiFine 可能应该也许大概说不定**跑不了**。我去，不早说……
 > 要求任意支持 `Custom Images` 功能的 Iris。我没在 Iris Docs 里面找到，大概很老的版本也能跑吧。
 
