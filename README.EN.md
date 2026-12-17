@@ -25,7 +25,7 @@ There's also a basic PBR renderer. For the world's shortest quick-start guide: t
 ### A few more tricks
 
 - Screen-space reflections, with optional extra bounces.
-- Real-time texture-space ambient occlusion from the height map. It looks pretty damn good, if I do say so myself. The [SPBR](https://modrinth.com/resourcepack/spbr) author has been trying it out and likes it, too... At least the ancient version with only basic CNCS (Contain Normal, Color and Specular) [^1] preview. He looks pretty happy to use it.
+- Real-time texture-space ambient occlusion from the height map. It looks pretty damn good, if I do say so myself. The [SPBR](https://modrinth.com/resourcepack/spbr) author has been trying it out and likes it, too... At least the ancient version with only basic CNCS (Contain Normal, Color and Specular) [^1] preview. He looks pretty happy to use the old one, and more is better so. EVERYONE LIKE MORE UH?
 - Browse the color, normal, and specular texture atlases on screen. My Dot the little dragon made me put this here: go to **Texture Atlas** and turn on **Show Atlas When HUD Is Hidden**. Then hit **F1**. If you skip either step, there's nothing to see.
 
 Things you will **not** find in this pack:
