@@ -51,6 +51,7 @@
 
 > [!TIP]
 > 本光影包未在 OptiFine 上进行测试。哦刚才哈基龙告诉我，大概是因为用了 Iris 的 `Custom Images` 所以 OptiFine 可能应该也许大概说不定**跑不了**。我去，不早说……
+> 
 > 要求任意支持 `Custom Images` 功能的 Iris。我没在 Iris Docs 里面找到任何加入这个特性版本的说明，大概很老的版本也能跑吧。
 
 ## 婆婆妈妈
