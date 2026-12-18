@@ -188,7 +188,11 @@ vec3 shadeSurface(vec3 normal, vec3 geometric,
     float code = round(material.a*255.0);
     if (code < 255.0) emission = code/254.0;
 #endif
-    vec3 diffuseScatter = albedo * sun.y * (0.35 + 0.65*abs(dot(geometric,lightDir))) / Pi;
+    float scatter = sun.y * (0.35 + 0.65*abs(dot(geometric,lightDir)));
+    // With shadows disabled, the one-block approximation also receives
+    // direct light. Only the unused incident fraction can scatter.
+    scatter = clamp(scatter,0.0,1.0-clamp(sun.x*ndotl,0.0,1.0));
+    vec3 diffuseScatter = albedo * scatter / Pi;
     response += coatWeight;
     return coat + ambientTransmission * albedo * (ambient+blockIrradiance(lm.x,visibility)+emission)
          + directLight * directTransmission *

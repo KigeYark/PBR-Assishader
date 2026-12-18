@@ -14,7 +14,13 @@ float scattering(float b) {
 
 float transmittedSSS(float exitSSS, float entrySSS, float path) {
     float extinction = mix(18.0,1.2,0.5*(exitSSS+entrySSS));
-    return exitSSS * exp(-path*extinction) * SSS_STRENGTH;
+    float t = clamp(exitSSS * exp(-path*extinction),0.0,1.0);
+    // Above unity, boost transmission relative to the remaining loss.
+    // The ratio tends to one without clipping bright material gradients.
+    float gain = max(float(SSS_STRENGTH),0.0);
+    if (gain <= 1.0) return t * gain;
+    float boosted = t * gain;
+    return boosted / (boosted + (1.0-t));
 }
 
 // Gather order is upper left, upper right, lower right, lower left.
