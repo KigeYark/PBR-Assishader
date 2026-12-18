@@ -127,7 +127,17 @@ const int colortex3Format = RG32F;
 const int colortex4Format = RGBA16;
 const int colortex5Format = RG16F;
 const int colortex6Format = RG32UI;
+*/
+#if defined TRACE_REFLECTIONS && defined SSR_TEMPORAL
+/*
+const int colortex7Format = RGBA32F;
+*/
+#else
+/*
 const int colortex7Format = RGBA16F;
+*/
+#endif
+/*
 const int colortex9Format = RG16;
 const int colortex8Format = RGBA16F;
 */

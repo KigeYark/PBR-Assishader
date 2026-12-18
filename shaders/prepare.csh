@@ -6,6 +6,22 @@ layout(local_size_x=8,local_size_y=8) in;
 const ivec3 workGroups = ivec3(16,8,1);
 #ifdef RENDER_LIGHTING
 layout(rgba16f) writeonly uniform image2D skyImage;
+#if defined TRACE_REFLECTIONS && defined SSR_TEMPORAL
+layout(rg32ui) uniform uimage2D ssrClock;
+
+// The first sky texel carries the history retention factor in unused alpha.
+float reflectionRetention(int day, int tick, float height) {
+    ivec2 old = ivec2(imageLoad(ssrClock,ivec2(0)).xy);
+    imageStore(ssrClock,ivec2(0),uvec4(day,tick,0,0));
+    int days = day-old.x;
+    if (days < 0 || days > 1) return 0.0;
+    int elapsed = days*24000 + tick-old.y;
+    if (elapsed < 0 || elapsed >= 20) return 0.0;
+    // At sunrise and sunset the incident light changes faster.
+    float halfLife = mix(5.0,20.0,smoothstep(0.0,0.2,abs(height)));
+    return exp2(-float(elapsed)/halfLife);
+}
+#endif
 // Vertical optical depths at sea level, RGB Rayleigh and grey aerosols.
 const vec3 betaR = vec3(0.046,0.108,0.264);
 const float betaM = 0.032;
@@ -56,6 +72,10 @@ void main() {
         sky += vec3(0.018,0.04,0.085)*(day+0.065);
         sky = mix(sky,vec3(dot(sky,vec3(0.21,0.72,0.07))*0.65),rainStrength);
     }
-    imageStore(skyImage,pixel,vec4(sky*SUNLIGHT_STRENGTH,1.0));
+    float retention = 1.0;
+#if defined TRACE_REFLECTIONS && defined SSR_TEMPORAL
+    if (all(equal(pixel,ivec2(0)))) retention = reflectionRetention(worldDay,worldTime,h);
+#endif
+    imageStore(skyImage,pixel,vec4(sky*SUNLIGHT_STRENGTH,retention));
 #endif
 }

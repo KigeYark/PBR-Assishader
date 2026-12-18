@@ -112,13 +112,12 @@ void renderScene() {
     vec3 rayN = normalize(mix(normal,filmNormal(normal,geometric,pores),film));
     float width = mix(roughness,0.045+0.13*pores,film);
 #ifdef TRACE_REFLECTIONS
-    vec3 secondaryLight;
-    vec3 incoming = screenReflection(position,rayN,-viewDir,width,sun.x,lm.y,secondaryLight);
+    vec3 incoming = screenReflection(position,rayN,-viewDir,width,sun.x,lm.y);
 #ifdef SSR_TEMPORAL
-    incoming = temporalReflection(position,incoming,width);
-    history = vec4(incoming,-position.z);
+    history = temporalReflection(position,incoming,width);
+    incoming = history.rgb;
 #endif
-    incoming = (incoming+secondaryLight)*SSR_STRENGTH;
+    incoming *= SSR_STRENGTH;
 #else
     vec3 incoming = reflectionSky(reflect(-viewDir,rayN),sun.x,width,lm.y);
 #endif

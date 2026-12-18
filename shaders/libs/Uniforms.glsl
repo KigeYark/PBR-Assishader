@@ -12,7 +12,7 @@ uniform usampler2D colortex6; // per-pixel AO cache
 #else
 uniform sampler2D colortex6; // normal atlas
 #endif
-uniform sampler2D colortex7; // persistent SSR radiance and view depth
+uniform sampler2D colortex7; // SSR radiance; alpha packs view depth and history length
 #endif
 uniform sampler2D noisetex;
 #ifdef GBUFFER_SHADER

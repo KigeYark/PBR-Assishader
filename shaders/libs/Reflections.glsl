@@ -35,25 +35,38 @@ vec3 roughRay(vec3 incident, vec3 normal, float roughness) {
     return normalize(r + normal*max(0.0,-2.0*dot(r,normal)));
 }
 
-vec3 temporalReflection(vec3 position, vec3 current, float roughness) {
 #if defined SSR_TEMPORAL && !defined FORWARD_PASS
-    // A smooth ray has no stochastic lobe to denoise.
-    if (roughness*SSR_ROUGHNESS < 0.005) return current;
+// Retain 11 mantissa bits for depth and store the count in the low 12.
+// Fetch the exact texel: filtering would corrupt the count and blur stationary edges.
+vec4 temporalReflection(vec3 position, vec3 current, float roughness) {
     vec3 world = (gbufferModelViewInverse*vec4(position,1.0)).xyz;
     vec4 prev = gbufferPreviousModelView*vec4(world+(cameraPosition-previousCameraPosition),1.0);
     vec4 clip = gbufferPreviousProjection*prev;
     vec2 uvPrev = clip.xy*(0.5/max(clip.w,0.001))+0.5;
-    if (clip.w>0.0 && all(greaterThan(uvPrev,vec2(0))) && all(lessThan(uvPrev,vec2(1)))) {
-        vec4 old = textureLod(colortex7,uvPrev,0.0);
-        if (old.a>0.0 && abs(old.a+prev.z)<max(0.025,0.012*old.a)) {
-            float motion = length((uvPrev-uv)*screenSize);
-            float weight = mix(0.72,0.95,smoothstep(0.01,0.25,roughness));
-            return mix(current,old.rgb,weight/(1.0+0.025*motion));
+    uint count = 1u;
+    float retention = texelFetch(skyLUT,ivec2(0),0).a;
+    if (retention > 0.0 && clip.w > 0.0 && all(greaterThanEqual(uvPrev,vec2(0))) && all(lessThan(uvPrev,vec2(1)))) {
+        vec2 pixelPrev = uvPrev*screenSize;
+        vec4 old = texelFetch(colortex7,ivec2(pixelPrev),0);
+        uint packedDepth = floatBitsToUint(old.a);
+        uint samples = uint(float(packedDepth & 4095u)*retention);
+        float depth = uintBitsToFloat(packedDepth & ~4095u);
+        float motion = length(pixelPrev-gl_FragCoord.xy);
+        bool still = motion < 0.01 && all(equal(cameraPosition,previousCameraPosition));
+        float tolerance = still ? max(0.001,0.001*depth) : max(0.025,0.012*depth);
+        if (samples>0u && depth>0.0 && abs(depth+prev.z)<tolerance) {
+            // Moving reflections need a short history, especially near mirrors.
+            if (!still) {
+                float limit = mix(0.0,12.0,smoothstep(0.005,0.25,roughness*SSR_ROUGHNESS));
+                samples = min(samples,uint(limit/(1.0+0.25*motion)));
+            }
+            count = min(samples+1u,4095u);
+            if (samples>0u) current = old.rgb + (current-old.rgb)/float(count);
         }
     }
-#endif
-    return current;
+    return vec4(current,uintBitsToFloat((floatBitsToUint(-position.z) & ~4095u) | count));
 }
+#endif
 
 // One bit per ray sample, ordered from near to far. Keep a small
 // window in registers so independent depth reads can run concurrently.
@@ -197,12 +210,11 @@ vec3 backgroundReflection(vec3 position, vec3 normal, vec3 incident, float rough
 }
 #else
 vec3 screenReflection(vec3 position, vec3 normal, vec3 incident, float roughness,
-                      float lightVisibility, float skyAccess, out vec3 secondaryLight) {
+                      float lightVisibility, float skyAccess) {
     int remaining = SSR_STEPS;
     int density = SSR_STEPS;
     int sharedSteps = SSR_STEPS;
     vec3 sum = vec3(0), throughput = vec3(1);
-    secondaryLight = vec3(0);
     for (int bounce=0; remaining>0; ++bounce) {
         ivec2 pixel;
         vec3 hitPos,ray;
@@ -229,9 +241,9 @@ vec3 screenReflection(vec3 position, vec3 normal, vec3 incident, float roughness
         // same BRDF and a sky fallback, never a diffuse substitute for metal.
         vec3 response;
 #if TXAO != 4
-        secondaryLight += throughput*overlayEmission(pixel,hitDepth);
+        sum += throughput*overlayEmission(pixel,hitDepth);
 #endif
-        secondaryLight += throughput*shadeSurface(n,geometric,-ray,base.rgb,m,ao,sun,lm,response);
+        sum += throughput*shadeSurface(n,geometric,-ray,base.rgb,m,ao,sun,lm,response);
         throughput *= response;
         float pores = porosity(m.b);
         float film = wetAmount()*(1.0-0.78*pores);
