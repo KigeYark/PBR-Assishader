@@ -76,6 +76,6 @@ void main() {
 #if defined TRACE_REFLECTIONS && defined SSR_TEMPORAL
     if (all(equal(pixel,ivec2(0)))) retention = reflectionRetention(worldDay,worldTime,h);
 #endif
-    imageStore(skyImage,pixel,vec4(sky*SUNLIGHT_STRENGTH,retention));
+    imageStore(skyImage,pixel,vec4(sky*SUNLIGHT_STRENGTH*2.0,retention));
 #endif
 }
