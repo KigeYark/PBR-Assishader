@@ -7,6 +7,7 @@ uniform sampler2D colortex3; // terrain UV, or (-1, visibility) for per-draw tex
 uniform sampler2D colortex4; // sprite min UV, max UV (UNORM16)
 uniform sampler2D colortex5; // RG warning mask, rebound to block normals during deferred
 #ifdef DEFERRED_SHADER
+uniform sampler2D colortex10; // additive emission and reciprocal view depth
 uniform usampler2D colortex6; // per-pixel AO cache
 #else
 uniform sampler2D colortex6; // normal atlas

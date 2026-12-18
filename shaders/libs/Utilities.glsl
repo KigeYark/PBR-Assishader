@@ -110,3 +110,11 @@ float warningPulse(float rate) {
     return smoothstep(1.0 - width, 1.0, envelope);
 }
 #endif
+
+#ifdef DEFERRED_SHADER
+vec3 overlayEmission(ivec2 pixel, float depth) {
+    vec4 layer = texelFetch(colortex10,pixel,0);
+    // Allow half-float rounding at equal depth.
+    return layer.a * 1.001 + 1e-5 >= inverseViewDepth(depth) ? layer.rgb : vec3(0);
+}
+#endif

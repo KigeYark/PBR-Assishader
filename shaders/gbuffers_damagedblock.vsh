@@ -1,6 +1,4 @@
 #version 460 core
-
-#define GBUFFER_SHADER
-#define FRAGMENT_STAGE
-
-void main() {}
+#define BREAKING
+#define VERTEX_STAGE
+#include "/programs/simple.glsl"

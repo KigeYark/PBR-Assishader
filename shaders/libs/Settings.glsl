@@ -106,6 +106,11 @@ const float shadowDistance = 64; // [16 24 32 64 80 96 112 128]
 const vec4 shadowcolor0ClearColor = vec4(0.0,0.0,0.0,0.0);
 const vec4 shadowcolor1ClearColor = vec4(0.0,0.0,0.0,0.0);
 // Only covered geometry reads UVs/bounds, and always writes both.
+const bool colortex10Clear = true;
+const vec4 colortex10ClearColor = vec4(0.0,0.0,0.0,0.0);
+/*
+const int colortex10Format = RGBA16F;
+*/
 const bool colortex6Clear = false;
 const bool colortex7Clear = false;
 const bool colortex3Clear = false;

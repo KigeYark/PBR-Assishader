@@ -139,6 +139,13 @@ void renderScene() {
 void main() {
     preview = vec4(0.0);
     renderScene();
+#if TXAO != 4
+    // Eye and glint overlays can also be drawn without a depth-writing base.
+    if (showAlbedoPreview()) {
+        ivec2 pixel = ivec2(gl_FragCoord.xy);
+        preview.rgb += overlayEmission(pixel,texelFetch(depthtex0,pixel,0).r);
+    }
+#endif
     // Forward passes accumulate coverage with ONE, ONE_MINUS_SRC_ALPHA.
     preview.a = 0.0;
 #ifdef TRACE_TRANSLUCENT

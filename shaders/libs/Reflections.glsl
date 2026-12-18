@@ -218,7 +218,8 @@ vec3 screenReflection(vec3 position, vec3 normal, vec3 incident, float roughness
         vec3 geometric = decodeNormal(packedN.zw);
         vec4 m = texelFetch(colortex2,pixel,0);
         vec2 lm = localLight(texelFetch(colortex9,pixel,0).rg);
-        position = viewPosition((vec2(pixel)+0.5)*pixelSize,texelFetch(depthtex0,pixel,0).r);
+        float hitDepth = texelFetch(depthtex0,pixel,0).r;
+        position = viewPosition((vec2(pixel)+0.5)*pixelSize,hitDepth);
         vec2 sun = shadowLight(position,geometric,scattering(m.b));
         float ao = 1.0;
 #if TXAO > 0
@@ -227,6 +228,9 @@ vec3 screenReflection(vec3 position, vec3 normal, vec3 incident, float roughness
         // Termination changes only the next ray. Even the last hit uses the
         // same BRDF and a sky fallback, never a diffuse substitute for metal.
         vec3 response;
+#if TXAO != 4
+        secondaryLight += throughput*overlayEmission(pixel,hitDepth);
+#endif
         secondaryLight += throughput*shadeSurface(n,geometric,-ray,base.rgb,m,ao,sun,lm,response);
         throughput *= response;
         float pores = porosity(m.b);

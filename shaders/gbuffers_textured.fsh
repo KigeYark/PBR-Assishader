@@ -1,2 +1,4 @@
 #version 460 core
-void main() { discard; }
+#define TEXTURED
+#define FRAGMENT_STAGE
+#include "/programs/simple.glsl"
