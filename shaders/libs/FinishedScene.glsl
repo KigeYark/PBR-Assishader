@@ -28,7 +28,12 @@ vec3 finishedScene() {
         fragColor.rgb = linearToSrgb(fragColor.rgb);
     }
 #if SHOW_SPECULAR == 0
-    if (!showAlbedo) {
+    if (!showAlbedo && (GLOWING_BLUR_RADIUS > 0 || FADE_SPEED > 0.0)) {
+#if GLOWING_BLUR_RADIUS == 0
+        // No blur passes: pulse only marked texels, without an outer edge.
+        vec2 mark = texelFetch(colortex5, ivec2(gl_FragCoord.xy), 0).rg;
+        fragColor.rgb = mix(fragColor.rgb, vec3(mark,0.0), mark.r * warningPulse(1.0));
+#else
         vec4 backdrop = texelFetch(colortex2, ivec2(gl_FragCoord.xy), 0);
         float glowingEdge = getGlowingEdgeColored(colortex5, uv);
         float inside = backdrop.a;
@@ -42,6 +47,7 @@ vec3 finishedScene() {
         vec3 glowingColor = texture(colortex5, uv).rgb / blurDivisor
                           * 2.0 * (GLOWING_BLUR_RADIUS / 2.0);
         fragColor.rgb = mix(fragColor.rgb, glowingColor, glowingArea);
+#endif
     }
 #endif
     return overlayLines(fragColor.rgb,preview.a);
